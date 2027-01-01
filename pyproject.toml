@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "monitor-rede"
+version = "1.0.0"
+description = "Monitor de rede sem dependências: ping, portas, HTTP e certificados, com histórico e alertas."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Adriano Parreira Batista" }]
+keywords = ["network", "monitoring", "devops", "ping", "tls"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+monitor-rede = "monitor_rede.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/monitor_rede"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+mypy_path = "src"

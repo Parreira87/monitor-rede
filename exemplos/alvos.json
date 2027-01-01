@@ -1,0 +1,9 @@
+{
+  "alvos": [
+    { "nome": "Este computador", "tipo": "ping", "endereco": "127.0.0.1" },
+    { "nome": "DNS público", "tipo": "tcp", "endereco": "1.1.1.1", "porta": 53 },
+    { "nome": "Site de exemplo", "tipo": "http", "endereco": "https://example.com", "limite_ms": 1500 },
+    { "nome": "Certificado do GitHub", "tipo": "tls", "endereco": "github.com", "dias_aviso": 14 },
+    { "nome": "Serviço parado (exemplo)", "tipo": "tcp", "endereco": "127.0.0.1", "porta": 9 }
+  ]
+}
